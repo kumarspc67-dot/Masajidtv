@@ -1,0 +1,6 @@
+{
+  "name": "Masajidun",
+  "description": "Aplikasi jam digital masjid modern dengan jadwal salat otomatis terverifikasi, hitung mundur iqamah, 7 mode tampilan layar penuh, panel admin, dan fitur Islami lengkap.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

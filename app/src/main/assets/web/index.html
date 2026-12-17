@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#041C1A">
+  <meta name="description" content="Masajidun — Jam digital masjid modern dengan jadwal salat otomatis, hitung mundur iqamah, 7 mode layar penuh, dan panel admin.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Masajidun — Jam Digital Masjid">
+  <meta property="og:description" content="Jam digital masjid modern dengan jadwal salat otomatis, hitung mundur iqamah, 7 mode layar penuh, dan panel admin.">
+  <title>Masajidun — Jam Digital Masjid</title>
+  <link rel="icon" type="image/jpeg" href="./assets/ic_masajidun_logo.jpg">
+  <link rel="apple-touch-icon" href="./assets/ic_masajidun_logo.jpg">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Full-bleed backdrop matching MasajidunBackdrop & ModeAtmosphereOverlay -->
+    <div id="mainBackdrop" class="backdrop-root" aria-hidden="true">
+      <div class="backdrop-gradient"></div>
+      <img class="backdrop-photo hidden" alt="" decoding="async">
+      <div class="backdrop-custom-dim hidden"></div>
+      <canvas class="backdrop-scrim"></canvas>
+      <canvas class="backdrop-ornament"></canvas>
+      <div class="sholat-veil"></div>
+      <div class="mode-atmosphere"></div>
+    </div>
+
+    <!-- Main display canvas -->
+    <main id="mainCanvas" class="display-canvas" aria-live="off"></main>
+
+    <!-- 4-edge visual alert blink overlay -->
+    <div id="alertBlinkOverlay" class="alert-blink-overlay hidden" aria-hidden="true">
+      <div class="alert-edge alert-edge-top"></div>
+      <div class="alert-edge alert-edge-bottom"></div>
+      <div class="alert-edge alert-edge-left"></div>
+      <div class="alert-edge alert-edge-right"></div>
+      <div class="alert-frame"></div>
+    </div>
+
+    <!-- Subtle indicator when live-synced from Android APK -->
+    <div id="apkSyncBadge" class="apk-sync-badge hidden" role="status">
+      <span class="status-dot"></span>
+      <span>Tersinkron APK</span>
+    </div>
+
+    <!-- Active fast-simulation pill -->
+    <button id="simulationPill" type="button" class="simulation-pill hidden" aria-label="Hentikan simulasi">
+      <span id="simulationPillIcon" class="btn-icon"></span>
+      <span>SIMULASI AKTIF • Hentikan</span>
+    </button>
+
+    <!-- Auto-hiding Fullscreen HUD (7-mode dock + top bar) -->
+    <div id="fullscreenHud" class="fullscreen-hud hidden" aria-hidden="true"></div>
+
+    <!-- Floating 5-button bottom control bar (hidden in fullscreen / ?tv=1) -->
+    <nav id="bottomControlBar" class="bottom-control-bar" aria-label="Kontrol utama Masajidun"></nav>
+
+    <!-- 7-Mode picker modal sheet -->
+    <div id="modeSheetBackdrop" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="7 Mode Tampilan Layar Penuh"></div>
+
+    <!-- Khazanah Islami 6-tab overlay -->
+    <section id="islamicOverlay" class="full-overlay hidden" role="dialog" aria-modal="true" aria-label="Khazanah Islami"></section>
+
+    <!-- TV 16:9 Preview overlay -->
+    <section id="tvPreviewOverlay" class="full-overlay hidden" role="dialog" aria-modal="true" aria-label="Preview Tampilan TV 16:9"></section>
+
+    <!-- Passwordless Panel Admin Masjid overlay -->
+    <section id="adminOverlay" class="full-overlay hidden" role="dialog" aria-modal="true" aria-label="Panel Admin Masjid"></section>
+
+    <!-- Reusable confirm / edit modal -->
+    <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+    <!-- Status toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./data.js" defer></script>
+  <script src="./render.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

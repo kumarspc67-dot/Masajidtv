@@ -1,0 +1,18 @@
+{
+  "name": "Masajidun — Jam Digital Masjid",
+  "short_name": "Masajidun",
+  "description": "Jam digital masjid modern dengan jadwal salat otomatis terverifikasi, hitung mundur iqamah, 7 mode layar penuh, dan panel admin.",
+  "start_url": "./index.html?tv=1",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#020C0B",
+  "theme_color": "#041C1A",
+  "icons": [
+    {
+      "src": "./assets/ic_masajidun_logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
